@@ -3,36 +3,36 @@
  * @description Centralized, scalable Projects & Live Interactive Demos data source.
  *
  * ============================================================================
- * HOW TO ADD A NEW LIVE SYSTEM DEMO (BEGINNER-FRIENDLY STEP-BY-STEP GUIDE)
+ * HOW TO ADD A NEW LIVE SYSTEM DEMO (STEP-BY-STEP GUIDE)
  * ============================================================================
  * 1. Place your project screenshot / preview image inside:
- *    `frontend/public/images/projects/<your-project-id>.jpg` (recommended 16:10 aspect ratio, e.g. 1280x800).
+ *    `frontend/public/images/projects/<your-project-id>.jpg` (16:10 aspect ratio, e.g. 1280x800).
  *    (If the image is not placed yet, the UI automatically falls back to `fallbackThumbnail`.)
  *
- * 2. Copy the template object below and append it to the `PROJECTS` array:
+ * 2. Copy the template object below and place live demos at the top of `PROJECTS`
+ *    with `featured: true`, `status: 'live'`, and `hasLiveDemo: true`:
  *
  *    {
- *      id: "restaurant-pos-suite",                    // Unique kebab-case identifier
- *      title: "Nebula DinePOS & Kitchen Display",     // Display title on card & modal top bar
- *      category: "Smart POS & Hospitality",           // Human-readable category badge
- *      categoryKey: "pos",                            // Filter key: "erp" | "pos" | "web" | "mobile"
- *      status: "live",                                // "live" | "coming-soon"
- *      featured: true,                                // Set true to highlight on Home Page
- *      hasLiveDemo: true,                             // true enables the 80%-width Live Preview modal
- *      demoUrl: "https://your-demo.vercel.app/demo",  // HTTPS URL loaded inside the preview iframe
- *      thumbnail: "/images/projects/restaurant-pos.jpg",
- *      fallbackThumbnail: "/images/gallery/img-07.png",
- *      shortDescription: "One-line summary shown on project cards.",
- *      description: "Full architectural overview shown in detail views.",
- *      techStack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Prisma", "MySQL"],
- *      highlights: [
- *        "Key capability 1",
- *        "Key capability 2",
- *      ],
+ *      id: 'new-client-demo',                           // Unique kebab-case identifier
+ *      title: 'Client System Name',                     // Display title on card & modal top bar
+ *      category: 'POS Systems',                         // Primary category
+ *      categories: ['POS Systems', 'Web & E-Commerce'], // Multi-category filter tabs
+ *      badge: 'POS • Food E-Commerce',                  // Concise multi-domain badge label
+ *      status: 'live',                                  // 'live' | 'coming-soon'
+ *      featured: true,                                  // Highlights on HomePage & top of Portfolio
+ *      hasLiveDemo: true,                               // Enables 80%-width ProjectPreviewModal
+ *      demoUrl: 'https://your-demo.vercel.app/demo/id', // HTTPS URL loaded inside preview iframe
+ *      thumbnail: '/images/projects/new-client-demo.jpg',
+ *      fallbackThumbnail: '/images/gallery/img-01.png',
+ *      tags: ['#POS', '#E-Commerce'],
+ *      shortDescription: 'One-line summary shown on project cards.',
+ *      description: 'Full architectural overview shown in detail views.',
+ *      techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Prisma', 'MySQL'],
+ *      highlights: ['Key capability 1', 'Key capability 2'],
  *    }
  *
- * 3. Save the file. The Portfolio (/portfolio & /projects) page and Home featured
- *    demo section automatically render the new project and wire up its Live Preview modal!
+ * 3. Add subpath proxy rewrites in `frontend/vercel.json` before the SPA fallback
+ *    if the demo is also served under `/demo/<slug>`.
  * ============================================================================
  */
 
@@ -40,14 +40,16 @@
  * @typedef {Object} ProjectItem
  * @property {string} id - Unique kebab-case identifier for the project
  * @property {string} title - Display title shown on cards and the preview modal
- * @property {string} category - Human-readable category badge label
- * @property {'erp' | 'pos' | 'web' | 'mobile'} categoryKey - Filter tab key
+ * @property {string} category - Primary category label
+ * @property {string[]} categories - All filter categories this project belongs to
+ * @property {string} [badge] - Short multi-domain badge label displayed on cards
  * @property {'live' | 'coming-soon'} status - Deployment status of the interactive demo
  * @property {boolean} featured - Whether to feature this project in the Home page showcase
  * @property {boolean} hasLiveDemo - Enables the 80%-width interactive iframe preview modal
  * @property {string | null} demoUrl - Live deployed demo URL for iframe & "Open in New Tab"
  * @property {string} thumbnail - Primary project preview image path under /public
  * @property {string} fallbackThumbnail - Guaranteed fallback image if thumbnail is not yet placed
+ * @property {string[]} [tags] - Hashtag keywords for domain capabilities
  * @property {string} shortDescription - Concise card summary
  * @property {string} description - Detailed project description
  * @property {string[]} techStack - Technologies powering the solution
@@ -55,39 +57,44 @@
  */
 
 /**
- * Filter categories for the Projects & Live Demos page.
+ * Multi-category filter tabs for the Projects & Live Demos page.
  * @type {Array<{ key: string, label: string }>}
  */
 export const PROJECT_CATEGORIES = [
-  { key: 'all', label: 'All Systems' },
-  { key: 'erp', label: 'Enterprise ERP' },
-  { key: 'pos', label: 'Smart POS' },
-  { key: 'web', label: 'Web & E-Commerce' },
-  { key: 'mobile', label: 'Mobile Apps' },
+  { key: 'All Projects', label: 'All Projects' },
+  { key: 'POS Systems', label: 'POS Systems' },
+  { key: 'ERP Solutions', label: 'ERP Solutions' },
+  { key: 'Web & E-Commerce', label: 'Web & E-Commerce' },
+  { key: 'Mobile Apps', label: 'Mobile Apps' },
 ];
 
 /**
  * Master list of Nebula Infinite featured systems, live interactive demos,
- * and upcoming client demo deployments.
+ * and upcoming client demo deployments. Live interactive demos are placed first.
  *
  * @type {ProjectItem[]}
  */
 export const PROJECTS = [
+  /**
+   * 1. Apex Apparel ERP & Retail POS Suite — Live Interactive Demo
+   */
   {
     id: 'apex-apparel-erp',
-    title: 'Apex Apparel ERP & POS Suite',
-    category: 'Enterprise ERP & POS',
-    categoryKey: 'erp',
+    title: 'Apex Apparel ERP & Retail POS Suite',
+    category: 'ERP Solutions',
+    categories: ['ERP Solutions', 'POS Systems', 'Web & E-Commerce'],
+    badge: 'ERP • POS • E-Commerce',
     status: 'live',
     featured: true,
     hasLiveDemo: true,
-    demoUrl: 'https://apex-apparel-demo.vercel.app/demo/apparel-erp/system/quick-invoice',
+    demoUrl: 'https://apex-apparel-demo.vercel.app/demo/apparel-erp',
     thumbnail: '/images/projects/apex-apparel-erp.jpg',
     fallbackThumbnail: '/images/projects/apex-apparel-erp.jpg',
+    tags: ['#ERP', '#GarmentManufacturing', '#POS', '#E-Commerce'],
     shortDescription:
-      'End-to-end garment manufacturing ERP, multi-branch retail & wholesale POS, cheque/credit ledger, and luxury e-commerce storefront.',
+      'Full-stack garment manufacturing ERP (Cutting, Line, Wash, Finishing), wholesale & retail POS, cheque/credit ledger, and luxury apparel e-commerce storefront.',
     description:
-      'A full-scale enterprise resource planning and point-of-sale platform engineered for apparel manufacturers and retail chains. Tracks every garment from fabric cutting through finishing while synchronizing retail billing, wholesale credit ledgers, and an integrated luxury storefront in real time.',
+      'Full-stack garment manufacturing ERP (Cutting, Line, Wash, Finishing), wholesale & retail POS, cheque/credit ledger, and luxury apparel e-commerce storefront.',
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Prisma', 'MySQL'],
     highlights: [
       'Multi-stage garment production (Cutting, Line, Wash, Finishing)',
@@ -97,17 +104,49 @@ export const PROJECTS = [
       'Granular Role-Based Access Control (RBAC)',
     ],
   },
+
+  /**
+   * 2. Golden Dragon Bistro — Restaurant E-Commerce & Live POS Suite — Live Interactive Demo
+   */
+  {
+    id: 'restaurant-ecommerce-pos',
+    title: 'Restaurant E-Commerce & Live POS Suite',
+    category: 'POS Systems',
+    categories: ['POS Systems', 'Web & E-Commerce'],
+    badge: 'POS • Food E-Commerce',
+    status: 'live',
+    featured: true,
+    hasLiveDemo: true,
+    demoUrl: 'https://nebula-restaurant-demo.vercel.app/demo/restaurant-pos',
+    thumbnail: '/images/projects/restaurant-pos.jpg',
+    fallbackThumbnail: '/images/gallery/img-07.png',
+    tags: ['#POS', '#FoodE-Commerce', '#LiveKitchenSync', '#PWA'],
+    shortDescription:
+      'Complete restaurant platform pairing a mobile-first order-ahead web e-commerce storefront with real-time kitchen sync, quick counter POS, 80mm thermal receipts, table management, inventory, and BI reports.',
+    description:
+      'Complete restaurant platform pairing a mobile-first order-ahead web e-commerce storefront with real-time kitchen sync, quick counter POS, 80mm thermal receipts, table management, inventory, and BI reports.',
+    techStack: ['React', 'Vite', 'Tailwind CSS', 'Zustand', 'Node.js', 'Prisma', 'MySQL'],
+    highlights: [
+      'Mobile-first order-ahead web e-commerce storefront',
+      'Real-time Kitchen & Live Order Sync',
+      'Quick Counter POS with 80mm thermal receipts',
+      'Table management, inventory & supplier payables, and BI reports',
+    ],
+  },
+
   {
     id: 'nebula-dine-pos',
     title: 'Nebula DinePOS & Kitchen Display',
-    category: 'Smart POS & Hospitality',
-    categoryKey: 'pos',
+    category: 'POS Systems',
+    categories: ['POS Systems'],
+    badge: 'Smart POS & Hospitality',
     status: 'coming-soon',
     featured: false,
     hasLiveDemo: false,
     demoUrl: null,
     thumbnail: '/images/projects/nebula-dine-pos.jpg',
     fallbackThumbnail: '/images/gallery/img-07.png',
+    tags: ['#POS', '#KDS', '#OfflineSync'],
     shortDescription:
       'High-speed restaurant & café POS featuring table floor plans, KOT routing, split billing, and offline-resilient order sync.',
     description:
@@ -123,14 +162,16 @@ export const PROJECTS = [
   {
     id: 'hardware-distribution-pos',
     title: 'ApexBuild Hardware & Distribution POS',
-    category: 'Wholesale & Hardware POS',
-    categoryKey: 'pos',
+    category: 'POS Systems',
+    categories: ['POS Systems', 'ERP Solutions'],
+    badge: 'Wholesale & Hardware POS',
     status: 'coming-soon',
     featured: false,
     hasLiveDemo: false,
     demoUrl: null,
     thumbnail: '/images/projects/hardware-distribution-pos.jpg',
     fallbackThumbnail: '/images/gallery/img-09.png',
+    tags: ['#WholesalePOS', '#Inventory', '#Distribution'],
     shortDescription:
       'Bulk hardware, timber, and building-material POS with unit conversions, lorry dispatch tracking, and dealer credit limits.',
     description:
@@ -146,14 +187,16 @@ export const PROJECTS = [
   {
     id: 'jewellery-pawning-erp',
     title: 'LankaGold Jewellery & Pawning Suite',
-    category: 'Jewellery & Pawning ERP',
-    categoryKey: 'erp',
+    category: 'ERP Solutions',
+    categories: ['ERP Solutions', 'POS Systems'],
+    badge: 'Jewellery & Pawning ERP',
     status: 'coming-soon',
     featured: false,
     hasLiveDemo: false,
     demoUrl: null,
     thumbnail: '/images/projects/jewellery-pawning-erp.jpg',
     fallbackThumbnail: '/images/gallery/img-11.png',
+    tags: ['#JewelleryERP', '#Pawning', '#POS'],
     shortDescription:
       'Precision carat-weight inventory, live gold-rate billing, pawning ticket management, and automated interest calculation.',
     description:
@@ -166,29 +209,4 @@ export const PROJECTS = [
       'Customer SMS/WhatsApp redemption notifications',
     ],
   },
-
-  /*
-   * --------------------------------------------------------------------------
-   * COMMENTED TEMPLATE — COPY & UNCOMMENT TO ADD A NEW LIVE DEMO IN SECONDS
-   * --------------------------------------------------------------------------
-   * {
-   *   id: 'new-client-demo',
-   *   title: 'Client System Name',
-   *   category: 'Enterprise ERP & POS',
-   *   categoryKey: 'erp',
-   *   status: 'live',
-   *   featured: false,
-   *   hasLiveDemo: true,
-   *   demoUrl: 'https://your-live-demo.vercel.app',
-   *   thumbnail: '/images/projects/new-client-demo.jpg',
-   *   fallbackThumbnail: '/images/gallery/img-01.png',
-   *   shortDescription: 'Brief 1-sentence summary of the system.',
-   *   description: 'Detailed explanation of the business problem and architecture.',
-   *   techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Prisma', 'MySQL'],
-   *   highlights: [
-   *     'Feature highlight 1',
-   *     'Feature highlight 2',
-   *   ],
-   * },
-   */
 ];

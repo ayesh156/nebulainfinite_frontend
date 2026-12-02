@@ -16,13 +16,21 @@ import { defaultViewport, fadeUpVariant, staggerContainer } from '../utils/motio
  * @returns {JSX.Element}
  */
 export function PortfolioPage() {
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategory, setActiveCategory] = useState('All Projects');
   const [previewProject, setPreviewProject] = useState(null);
 
+  /**
+   * Filter projects across both multi-category arrays (`categories`) and primary `category`
+   * so multi-domain systems (e.g., ERP + POS + E-Commerce) appear in every relevant tab.
+   */
   const filteredProjects =
-    activeCategory === 'all'
+    activeCategory === 'All Projects'
       ? PROJECTS
-      : PROJECTS.filter((project) => project.categoryKey === activeCategory);
+      : PROJECTS.filter(
+          (project) =>
+            project.categories?.includes(activeCategory) ||
+            project.category === activeCategory
+        );
 
   return (
     <div className="pt-12">
@@ -132,13 +140,13 @@ export function PortfolioPage() {
                     {/* Badges */}
                     <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
                       <Badge variant="blue" className="text-[11px]">
-                        {project.category}
+                        {project.badge || project.category}
                       </Badge>
 
                       {project.hasLiveDemo ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 backdrop-blur-md">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-[0_0_14px_rgba(16,185,129,0.45)] backdrop-blur-md">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          Live Demo Ready
+                          LIVE DEMO
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/80 text-slate-300 border border-white/15 backdrop-blur-md">
@@ -170,7 +178,7 @@ export function PortfolioPage() {
                     </div>
 
                     <div className="space-y-4 pt-3 border-t border-slate-200 dark:border-brand-border">
-                      {/* Tech Stack */}
+                      {/* Tech Stack & Tags */}
                       <div className="flex flex-wrap gap-1.5">
                         {project.techStack.map((tech) => (
                           <span
@@ -181,6 +189,19 @@ export function PortfolioPage() {
                           </span>
                         ))}
                       </div>
+
+                      {project.tags?.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-brand-textSecondary"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
                       {/* CTA Row */}
                       {project.hasLiveDemo && project.demoUrl ? (
@@ -195,7 +216,7 @@ export function PortfolioPage() {
                             onClick={() => setPreviewProject(project)}
                             icon={<Play className="w-3.5 h-3.5 fill-current" />}
                           >
-                            Live Preview
+                            Launch Live Preview →
                           </Button>
                           <Button
                             href={project.demoUrl}

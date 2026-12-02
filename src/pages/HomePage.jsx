@@ -40,7 +40,8 @@ export function HomePage() {
   const [previewProject, setPreviewProject] = useState(null);
 
   const featuredServices = SERVICES.slice(0, 3);
-  const featuredLiveProject = PROJECTS.find((p) => p.featured && p.hasLiveDemo) || PROJECTS[0];
+  /** All featured live interactive demos highlighted on the Home page. */
+  const featuredLiveProjects = PROJECTS.filter((p) => p.featured && p.hasLiveDemo);
 
   return (
     <div>
@@ -129,8 +130,8 @@ export function HomePage() {
         </div>
       </motion.section>
 
-      {/* 3. Featured Live Demo Highlight (Apex Apparel ERP) */}
-      {featuredLiveProject && (
+      {/* 3. Featured Live Interactive Demos Showcase */}
+      {featuredLiveProjects.length > 0 && (
         <motion.section
           initial="hidden"
           whileInView="visible"
@@ -138,125 +139,128 @@ export function HomePage() {
           className="relative py-20 bg-brand-bg overflow-hidden transition-colors duration-300"
         >
           <div className="absolute top-1/2 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <motion.div
-              variants={fadeUpVariant}
-              className="rounded-3xl bg-white/95 dark:bg-brand-surface border border-slate-200 dark:border-cyan-500/30 shadow-xl dark:shadow-[0_0_40px_rgba(0,242,254,0.08)] overflow-hidden"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-                {/* Left: Interactive Preview Thumbnail */}
-                <div
-                  onClick={() => setPreviewProject(featuredLiveProject)}
-                  className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] bg-slate-950 overflow-hidden cursor-pointer group"
-                >
-                  <img
-                    src={featuredLiveProject.thumbnail}
-                    alt={featuredLiveProject.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    onError={(e) => {
-                      if (
-                        featuredLiveProject.fallbackThumbnail &&
-                        e.currentTarget.src !== featuredLiveProject.fallbackThumbnail
-                      ) {
-                        e.currentTarget.src = featuredLiveProject.fallbackThumbnail;
-                      }
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
+            {featuredLiveProjects.map((project) => (
+              <motion.div
+                key={project.id}
+                variants={fadeUpVariant}
+                className="rounded-3xl bg-white/95 dark:bg-brand-surface border border-slate-200 dark:border-cyan-500/30 shadow-xl dark:shadow-[0_0_40px_rgba(0,242,254,0.08)] overflow-hidden"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                  {/* Left: Interactive Preview Thumbnail */}
+                  <div
+                    onClick={() => setPreviewProject(project)}
+                    className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] bg-slate-950 overflow-hidden cursor-pointer group"
+                  >
+                    <img
+                      src={project.thumbnail}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      onError={(e) => {
+                        if (
+                          project.fallbackThumbnail &&
+                          e.currentTarget.src !== project.fallbackThumbnail
+                        ) {
+                          e.currentTarget.src = project.fallbackThumbnail;
+                        }
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
 
-                  <div className="absolute top-4 left-4 flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 backdrop-blur-md">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      Live Interactive Demo
-                    </span>
-                  </div>
-
-                  {/* Center Hover Launch Button */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-950/35 backdrop-blur-[2px]">
-                    <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cyan-400 text-slate-950 font-bold text-sm shadow-xl">
-                      <Play className="w-4 h-4 fill-current" />
-                      Launch Interactive Preview
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right: Project Details & Actions */}
-                <div className="lg:col-span-6 p-6 sm:p-10 space-y-6">
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="cyan" pulse={true}>
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>Featured Live System</span>
-                      </Badge>
-                      <Badge variant="blue">{featuredLiveProject.category}</Badge>
+                    <div className="absolute top-4 left-4 flex items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-[0_0_14px_rgba(16,185,129,0.45)] backdrop-blur-md">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        LIVE DEMO
+                      </span>
                     </div>
 
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-text font-display">
-                      {featuredLiveProject.title}
-                    </h2>
-
-                    <p className="text-sm text-brand-textSecondary leading-relaxed">
-                      {featuredLiveProject.description}
-                    </p>
-                  </div>
-
-                  {/* Highlights */}
-                  <ul className="space-y-2 text-xs sm:text-sm text-brand-textSecondary">
-                    {featuredLiveProject.highlights.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-cyan-600 dark:text-brand-cyan shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Tech Stack Pills */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {featuredLiveProject.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-cyan-50 dark:bg-slate-900 text-cyan-800 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-500/30"
-                      >
-                        {tech}
+                    {/* Center Hover Launch Button */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-950/35 backdrop-blur-[2px]">
+                      <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cyan-400 text-slate-950 font-bold text-sm shadow-xl">
+                        <Play className="w-4 h-4 fill-current" />
+                        Launch Live Preview →
                       </span>
-                    ))}
+                    </div>
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="pt-2 flex flex-wrap items-center gap-3">
-                    <Button
-                      type="button"
-                      variant="glow"
-                      size="md"
-                      onClick={() => setPreviewProject(featuredLiveProject)}
-                      icon={<Play className="w-4 h-4 fill-current" />}
-                    >
-                      Live Preview
-                    </Button>
+                  {/* Right: Project Details & Actions */}
+                  <div className="lg:col-span-6 p-6 sm:p-10 space-y-6">
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="cyan" pulse={true}>
+                          <Sparkles className="w-3.5 h-3.5" />
+                          <span>Live Interactive Demo</span>
+                        </Badge>
+                        <Badge variant="blue">{project.badge || project.category}</Badge>
+                      </div>
 
-                    <Button
-                      href={featuredLiveProject.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      variant="outline"
-                      size="md"
-                      iconRight={<ExternalLink className="w-4 h-4" />}
-                    >
-                      Open in New Tab
-                    </Button>
+                      <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-text font-display">
+                        {project.title}
+                      </h2>
 
-                    <a
-                      href="/portfolio"
-                      onClick={(e) => navigateTo('/portfolio', e)}
-                      className="text-xs sm:text-sm font-semibold text-cyan-700 dark:text-brand-cyan hover:underline inline-flex items-center gap-1 ml-auto cursor-pointer"
-                    >
-                      <span>All Projects</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
+                      <p className="text-sm text-brand-textSecondary leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    {/* Highlights */}
+                    <ul className="space-y-2 text-xs sm:text-sm text-brand-textSecondary">
+                      {project.highlights.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-cyan-600 dark:text-brand-cyan shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Tech Stack Pills */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-cyan-50 dark:bg-slate-900 text-cyan-800 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-500/30"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                      <Button
+                        type="button"
+                        variant="glow"
+                        size="md"
+                        onClick={() => setPreviewProject(project)}
+                        icon={<Play className="w-4 h-4 fill-current" />}
+                      >
+                        Launch Live Preview →
+                      </Button>
+
+                      <Button
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="outline"
+                        size="md"
+                        iconRight={<ExternalLink className="w-4 h-4" />}
+                      >
+                        Open in New Tab
+                      </Button>
+
+                      <a
+                        href="/portfolio"
+                        onClick={(e) => navigateTo('/portfolio', e)}
+                        className="text-xs sm:text-sm font-semibold text-cyan-700 dark:text-brand-cyan hover:underline inline-flex items-center gap-1 ml-auto cursor-pointer"
+                      >
+                        <span>All Projects</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            ))}
           </div>
         </motion.section>
       )}

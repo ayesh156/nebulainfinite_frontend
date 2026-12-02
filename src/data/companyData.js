@@ -188,30 +188,10 @@ export const SERVICES = [
  */
 export const GALLERY_ITEMS = [
   {
-    id: 1,
-    title: "Nebula Enterprise ERP Suite",
-    category: "ERP System",
-    categoryKey: "erp",
-    image: "/images/gallery/img-01.png",
-    description:
-      "Complete organizational resource planning interface with real-time analytics, stock movement, and financial balance ledgers.",
-    tags: ["ERP", "Analytics", "Inventory"],
-  },
-  {
-    id: 2,
-    title: "Supply Chain & Procurement Portal",
-    category: "ERP System",
-    categoryKey: "erp",
-    image: "/images/gallery/img-02.png",
-    description:
-      "Centralized supplier order dispatcher, shipment audit logs, and purchase requisition approval pipelines.",
-    tags: ["ERP", "Supply Chain", "Automated"],
-  },
-  {
     id: 3,
     title: "Retail E-Commerce Experience",
     category: "E-Commerce",
-    categoryKey: "web",
+    categories: ["Web & E-Commerce"],
     image: "/images/gallery/img-03.png",
     description:
       "Contemporary online digital storefront with intuitive product navigation, fast search filters, and smooth cart drawer.",
@@ -221,7 +201,7 @@ export const GALLERY_ITEMS = [
     id: 4,
     title: "Omni-Channel Product Showcase",
     category: "E-Commerce",
-    categoryKey: "web",
+    categories: ["Web & E-Commerce"],
     image: "/images/gallery/img-04.png",
     description:
       "Visual catalog platform integrated with automated price tiering, currency conversion, and customer checkout flows.",
@@ -231,7 +211,7 @@ export const GALLERY_ITEMS = [
     id: 5,
     title: "Nebula Mobile Client Application",
     category: "Mobile App",
-    categoryKey: "mobile",
+    categories: ["Mobile Apps"],
     image: "/images/gallery/img-05.png",
     description:
       "Cross-platform Flutter application featuring real-time client notifications, interactive dashboards, and biometric authentication.",
@@ -241,7 +221,7 @@ export const GALLERY_ITEMS = [
     id: 6,
     title: "Digital Retail Web Portal",
     category: "E-Commerce",
-    categoryKey: "web",
+    categories: ["Web & E-Commerce"],
     image: "/images/gallery/img-06.png",
     description:
       "Scalable commercial web platform featuring high-density inventory views, promotional banners, and customer accounts.",
@@ -251,7 +231,7 @@ export const GALLERY_ITEMS = [
     id: 7,
     title: "Touchscreen Express POS Terminal",
     category: "POS System",
-    categoryKey: "pos",
+    categories: ["POS Systems"],
     image: "/images/gallery/img-07.png",
     description:
       "Ergonomic touch-friendly billing interface optimized for rapid cashier throughput and thermal receipt printing.",
@@ -261,7 +241,7 @@ export const GALLERY_ITEMS = [
     id: 8,
     title: "Enterprise React Native App",
     category: "Mobile App",
-    categoryKey: "mobile",
+    categories: ["Mobile Apps"],
     image: "/images/gallery/img-08.png",
     description:
       "Custom mobile workforce tool for field representatives with offline sync, GPS tracking, and instant report exports.",
@@ -271,7 +251,7 @@ export const GALLERY_ITEMS = [
     id: 9,
     title: "Multi-Branch Cloud POS Management",
     category: "POS System",
-    categoryKey: "pos",
+    categories: ["POS Systems"],
     image: "/images/gallery/img-09.png",
     description:
       "Cloud backend providing branch owners with live sales visualizers, gross margin calculators, and cashier audits.",
@@ -281,7 +261,7 @@ export const GALLERY_ITEMS = [
     id: 10,
     title: "High-Speed Cashier POS System",
     category: "POS System",
-    categoryKey: "pos",
+    categories: ["POS Systems"],
     image: "/images/gallery/img-10.png",
     description:
       "Sub-second barcode scan processing, multi-currency tender options, and split-payment cashier software.",
@@ -291,7 +271,7 @@ export const GALLERY_ITEMS = [
     id: 11,
     title: "Corporate Architecture & Digital Operations",
     category: "ERP System",
-    categoryKey: "erp",
+    categories: ["ERP Solutions"],
     image: "/images/gallery/img-11.png",
     description:
       "Executive overview dashboard showing high-level KPI trends, departmental milestones, and automated quarterly forecasts.",
@@ -300,14 +280,14 @@ export const GALLERY_ITEMS = [
 ];
 
 /**
- * Filter categories for Portfolio Gallery.
+ * Filter categories for Portfolio Gallery (aligned with multi-category `PROJECTS` tabs).
  */
 export const GALLERY_CATEGORIES = [
-  { key: "all", label: "All Projects" },
-  { key: "pos", label: "POS Systems" },
-  { key: "erp", label: "ERP Solutions" },
-  { key: "web", label: "Web & E-Commerce" },
-  { key: "mobile", label: "Mobile Apps" },
+  { key: "All Projects", label: "All Projects" },
+  { key: "POS Systems", label: "POS Systems" },
+  { key: "ERP Solutions", label: "ERP Solutions" },
+  { key: "Web & E-Commerce", label: "Web & E-Commerce" },
+  { key: "Mobile Apps", label: "Mobile Apps" },
 ];
 
 /**

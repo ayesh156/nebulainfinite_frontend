@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Maximize2, Sparkles, MessageSquare, ArrowRight, Tag } from 'lucide-react';
+import { Maximize2, MessageSquare, ArrowRight, Play, CheckCircle2 } from 'lucide-react';
 import { GALLERY_ITEMS, GALLERY_CATEGORIES, COMPANY_INFO } from '../data/companyData';
+import { PROJECTS } from '../data/projects';
+import { ProjectPreviewModal } from './ProjectPreviewModal';
 import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
 import { Modal } from './ui/Modal';
@@ -12,23 +14,49 @@ import {
 } from '../utils/motion';
 
 /**
- * Portfolio & Gallery component showcasing Nebula Infinite's verified client projects,
- * ERP systems, POS terminals, e-commerce web applications, and mobile apps.
+ * Portfolio & Gallery component ("Our Featured Portfolio & Systems") showcasing
+ * the live interactive demos from `src/data/projects.js` at the start of the grid,
+ * followed by Nebula Infinite's verified client projects.
  *
- * Enhanced with Framer Motion viewport scroll animations, smooth category tab transitions,
- * and card elevation micro-interactions.
+ * Clicking a live demo card opens the 80%-width `ProjectPreviewModal`; clicking a
+ * static showcase card opens the existing image & details `Modal`.
  *
  * @returns {JSX.Element}
  */
 export function Gallery() {
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategory, setActiveCategory] = useState('All Projects');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [previewProject, setPreviewProject] = useState(null);
 
-  // Filter items based on active category key
+  /** Single source of truth: pull live interactive demos directly from `PROJECTS`. */
+  const liveDemoProjects = PROJECTS.filter((project) => project.hasLiveDemo && project.demoUrl);
+  const portfolioItems = [...liveDemoProjects, ...GALLERY_ITEMS];
+
+  /**
+   * Filter combined portfolio items using multi-category matching so multi-domain
+   * live systems appear accurately under every relevant category tab.
+   */
   const filteredItems =
-    activeCategory === 'all'
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.categoryKey === activeCategory);
+    activeCategory === 'All Projects'
+      ? portfolioItems
+      : portfolioItems.filter(
+          (item) =>
+            item.categories?.includes(activeCategory) || item.category === activeCategory
+        );
+
+  /**
+   * Route card clicks to the interactive iframe modal for live demos,
+   * or to the static detail modal for verified client screenshots.
+   *
+   * @param {Object} item - Selected portfolio or gallery item
+   */
+  const handleCardClick = (item) => {
+    if (item.hasLiveDemo && item.demoUrl) {
+      setPreviewProject(item);
+    } else {
+      setSelectedProject(item);
+    }
+  };
 
   return (
     <motion.section
@@ -43,7 +71,7 @@ export function Gallery() {
       <div className="absolute bottom-10 left-10 w-96 h-96 bg-blue-600/5 dark:bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Heading with explicit badge container to prevent floating overlaps on mobile */}
+        {/* Section Heading */}
         <motion.div
           variants={fadeUpVariant}
           className="text-center max-w-3xl mx-auto mb-12 flex flex-col items-center"
@@ -65,7 +93,7 @@ export function Gallery() {
           </p>
         </motion.div>
 
-        {/* Filter Category Tabs with micro-interactions */}
+        {/* Filter Category Tabs */}
         <motion.div
           variants={fadeUpVariant}
           className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12"
@@ -92,94 +120,138 @@ export function Gallery() {
           })}
         </motion.div>
 
-        {/* Project Cards Grid with staggered entrance and layout animation */}
+        {/* Project Cards Grid */}
         <motion.div
           layout
           variants={staggerContainer(0.06)}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
         >
           <AnimatePresence>
-            {filteredItems.map((item) => (
-              <motion.div
-                key={item.id}
-                layout
-                variants={fadeUpVariant}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
-                whileHover={{ y: -6 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => setSelectedProject(item)}
-                className="group relative rounded-2xl bg-white dark:bg-brand-surface border border-slate-200 dark:border-brand-border overflow-hidden cursor-pointer hover:border-cyan-500/60 hover:shadow-[0_12px_35px_rgba(2,132,199,0.12)] dark:hover:shadow-[0_10px_35px_rgba(0,242,254,0.18)] transition-colors duration-300 flex flex-col justify-between shadow-xs select-none"
-              >
-                {/* Image Container */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-900 dark:bg-slate-950">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-108 group-hover:brightness-105"
-                    loading="lazy"
-                    onError={(e) => {
-                      // Fallback to high-resolution JPEG asset in /images/gallery if PNG is unavailable
-                      const fallbackSrc = item.image.replace('.png', '.jpg');
-                      if (e.currentTarget.src !== fallbackSrc) {
-                        e.currentTarget.src = fallbackSrc;
-                      }
-                    }}
-                  />
-                  {/* Subtle dark vignette over bottom of image */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-80" />
+            {filteredItems.map((item) => {
+              const imageSrc = item.thumbnail || item.image;
+              const fallbackSrc = item.fallbackThumbnail || item.image?.replace('.png', '.jpg');
+              const isLive = Boolean(item.hasLiveDemo && item.demoUrl);
 
-                  {/* Top overlay category badge */}
-                  <div className="absolute top-3 left-3">
-                    <Badge variant="blue" className="text-[10px] py-0.5">
-                      {item.category}
-                    </Badge>
-                  </div>
+              return (
+                <motion.div
+                  key={item.id}
+                  layout
+                  variants={fadeUpVariant}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
+                  whileHover={{ y: -6 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => handleCardClick(item)}
+                  className="group relative rounded-2xl bg-white dark:bg-brand-surface border border-slate-200 dark:border-brand-border overflow-hidden cursor-pointer hover:border-cyan-500/60 hover:shadow-[0_12px_35px_rgba(2,132,199,0.12)] dark:hover:shadow-[0_10px_35px_rgba(0,242,254,0.18)] transition-colors duration-300 flex flex-col justify-between shadow-xs select-none"
+                >
+                  {/* Image Container */}
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-900 dark:bg-slate-950">
+                    <img
+                      src={imageSrc}
+                      alt={item.title}
+                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-108 group-hover:brightness-105"
+                      loading="lazy"
+                      onError={(e) => {
+                        if (fallbackSrc && e.currentTarget.src !== fallbackSrc) {
+                          e.currentTarget.src = fallbackSrc;
+                        }
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-80" />
 
-                  {/* Hover overlay with zoom icon */}
-                  <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-cyan-400 text-slate-950 flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                      <Maximize2 className="w-5 h-5" />
-                    </div>
-                  </div>
-                </div>
+                    {/* Top overlay badges */}
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                      <Badge variant="blue" className="text-[10px] py-0.5">
+                        {item.badge || item.category}
+                      </Badge>
 
-                {/* Text Info */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-lg font-bold text-brand-text group-hover:text-cyan-600 dark:group-hover:text-brand-cyan transition-colors line-clamp-1">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs text-brand-textSecondary line-clamp-2 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {/* Tags & Action prompt */}
-                  <div className="mt-4 pt-3 border-t border-slate-200 dark:border-brand-border flex items-center justify-between">
-                    <div className="flex flex-wrap gap-1">
-                      {item.tags.slice(0, 2).map((tag, idx) => (
-                        <span
-                          key={idx}
-                          className="text-[10px] font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60 px-2 py-0.5 rounded-md border border-cyan-200/90 dark:border-cyan-500/40"
-                        >
-                          #{tag}
+                      {isLive && (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-[0_0_12px_rgba(16,185,129,0.45)] backdrop-blur-md">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          LIVE DEMO
                         </span>
-                      ))}
+                      )}
                     </div>
-                    <span className="text-xs text-brand-textSecondary group-hover:text-cyan-600 dark:group-hover:text-brand-cyan font-medium flex items-center gap-1 transition-colors">
-                      View Details <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
+
+                    {/* Hover overlay icon */}
+                    <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-full bg-cyan-400 text-slate-950 flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                        {isLive ? <Play className="w-5 h-5 fill-current ml-0.5" /> : <Maximize2 className="w-5 h-5" />}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+
+                  {/* Text Info */}
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <div className="space-y-2.5">
+                      <h3 className="text-lg font-bold text-brand-text group-hover:text-cyan-600 dark:group-hover:text-brand-cyan transition-colors line-clamp-1">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-brand-textSecondary line-clamp-2 leading-relaxed">
+                        {item.shortDescription || item.description}
+                      </p>
+
+                      {isLive && item.highlights?.length > 0 && (
+                        <ul className="space-y-1 pt-1 text-[11px] text-brand-textSecondary">
+                          {item.highlights.slice(0, 2).map((hl, idx) => (
+                            <li key={idx} className="flex items-start gap-1.5">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-cyan-600 dark:text-brand-cyan shrink-0 mt-0.5" />
+                              <span className="line-clamp-1">{hl}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+
+                      {item.techStack?.length > 0 && (
+                        <div className="flex flex-wrap gap-1 pt-1">
+                          {item.techStack.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech}
+                              className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-brand-textSecondary border border-slate-200 dark:border-slate-800"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Tags & Action prompt */}
+                    <div className="pt-3 border-t border-slate-200 dark:border-brand-border flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap gap-1">
+                        {(item.tags || []).slice(0, 2).map((tag, idx) => (
+                          <span
+                            key={idx}
+                            className="text-[10px] font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60 px-2 py-0.5 rounded-md border border-cyan-200/90 dark:border-cyan-500/40"
+                          >
+                            {tag.startsWith('#') ? tag : `#${tag}`}
+                          </span>
+                        ))}
+                      </div>
+                      <span
+                        className={`text-xs font-semibold flex items-center gap-1 shrink-0 transition-colors ${
+                          isLive
+                            ? 'text-cyan-700 dark:text-brand-cyan'
+                            : 'text-brand-textSecondary group-hover:text-cyan-600 dark:group-hover:text-brand-cyan'
+                        }`}
+                      >
+                        {isLive ? 'Launch Live Preview →' : (
+                          <>
+                            View Details <ArrowRight className="w-3.5 h-3.5" />
+                          </>
+                        )}
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
 
-        {/* Lightbox / Details Modal */}
+        {/* Lightbox / Details Modal for static portfolio items */}
         <Modal
           isOpen={!!selectedProject}
           onClose={() => setSelectedProject(null)}
@@ -217,7 +289,7 @@ export function Gallery() {
                         key={idx}
                         className="text-xs font-mono font-medium text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-slate-900 px-2.5 py-1 rounded-md border border-cyan-200/90 dark:border-cyan-500/40"
                       >
-                        #{tag}
+                        {tag.startsWith('#') ? tag : `#${tag}`}
                       </span>
                     ))}
                   </div>
@@ -253,6 +325,12 @@ export function Gallery() {
             </div>
           )}
         </Modal>
+
+        {/* 80%-Width Desktop Interactive Live Demo Preview Modal */}
+        <ProjectPreviewModal
+          project={previewProject}
+          onClose={() => setPreviewProject(null)}
+        />
       </div>
     </motion.section>
   );

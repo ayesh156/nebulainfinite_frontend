@@ -2,8 +2,24 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/demo/apparel-erp",
+      "destination": "https://apex-apparel-demo.vercel.app/demo/apparel-erp"
+    },
+    {
+      "source": "/demo/apparel-erp/:path*",
+      "destination": "https://apex-apparel-demo.vercel.app/demo/apparel-erp/:path*"
+    },
+    {
+      "source": "/demo/restaurant-pos",
+      "destination": "https://nebula-restaurant-demo.vercel.app/demo/restaurant-pos"
+    },
+    {
+      "source": "/demo/restaurant-pos/:path*",
+      "destination": "https://nebula-restaurant-demo.vercel.app/demo/restaurant-pos/:path*"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/"
+      "destination": "/index.html"
     }
   ],
   "headers": [
