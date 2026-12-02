@@ -175,7 +175,7 @@ export const PROJECTS = [
     status: 'live',
     featured: true,
     hasLiveDemo: true,
-    demoUrl: 'https://nebula-jewellery-demo.vercel.app/demo/jewellery-pos',
+    demoUrl: 'https://nebula-jewellery-demo.vercel.app/demo/jewellery-pos/invoices/create',
     thumbnail: '/images/projects/jewellery-pos.jpg',
     fallbackThumbnail: '/images/gallery/img-11.png',
     tags: ['#JewelleryPOS', '#GoldRates', '#Pawning', '#POS'],
