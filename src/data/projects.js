@@ -163,6 +163,35 @@ export const PROJECTS = [
     ],
   },
 
+  /**
+   * 4. Aurelia Gold — Jewellery POS & Pawning Suite — Live Interactive Demo
+   */
+  {
+    id: 'jewellery-pos-pawning-suite',
+    title: 'Jewellery POS & Pawning Suite',
+    category: 'POS Systems',
+    categories: ['POS Systems', 'ERP Solutions'],
+    badge: 'Jewellery POS • Pawning',
+    status: 'live',
+    featured: true,
+    hasLiveDemo: true,
+    demoUrl: 'https://nebula-jewellery-demo.vercel.app/demo/jewellery-pos',
+    thumbnail: '/images/projects/jewellery-pos.jpg',
+    fallbackThumbnail: '/images/gallery/img-11.png',
+    tags: ['#JewelleryPOS', '#GoldRates', '#Pawning', '#POS'],
+    shortDescription:
+      'Specialized gold & gemstone jewellery POS combining daily 24K–9K karat rate management, gemstone-linked inventory, fast sales invoicing, statutory pawning & interest redemptions with tri-lingual terms, and edge-to-edge A4 & 80mm thermal printing.',
+    description:
+      'Specialized gold & gemstone jewellery POS combining daily 24K–9K karat rate management, gemstone-linked inventory, fast sales invoicing, statutory pawning & interest redemptions with tri-lingual terms, and edge-to-edge A4 & 80mm thermal printing.',
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Prisma', 'MySQL'],
+    highlights: [
+      'Daily 24K–9K Gold Rate Engine, Karat Valuation & Gemstone Inventory',
+      'Full Pawning & Clearance Lifecycle (Monthly Interest, Partial Pay & Redemptions)',
+      'Tri-Lingual (EN/SI/TA) Statutory Pawn Tickets & 5mm A4 / 80mm Thermal Prints',
+      'Multi-Branch Sequential Counters, Sales Invoicing & Financial Reports',
+    ],
+  },
+
   {
     id: 'nebula-dine-pos',
     title: 'Nebula DinePOS & Kitchen Display',
@@ -211,31 +240,6 @@ export const PROJECTS = [
       'Contractor credit limit enforcement & statement generation',
       'Multi-warehouse transfer & GRN verification',
       'Fast barcode & SKU quick-lookup terminal',
-    ],
-  },
-  {
-    id: 'jewellery-pawning-erp',
-    title: 'LankaGold Jewellery & Pawning Suite',
-    category: 'ERP Solutions',
-    categories: ['ERP Solutions', 'POS Systems'],
-    badge: 'Jewellery & Pawning ERP',
-    status: 'coming-soon',
-    featured: false,
-    hasLiveDemo: false,
-    demoUrl: null,
-    thumbnail: '/images/projects/jewellery-pawning-erp.jpg',
-    fallbackThumbnail: '/images/gallery/img-11.png',
-    tags: ['#JewelleryERP', '#Pawning', '#POS'],
-    shortDescription:
-      'Precision carat-weight inventory, live gold-rate billing, pawning ticket management, and automated interest calculation.',
-    description:
-      'Specialized ERP and POS software for jewellery showrooms and pawning centers. Tracks net/gross gold weight, stone charges, making fees, and secure pawning redemption schedules with audit-ready ledgers.',
-    techStack: ['React', 'TypeScript', 'Node.js', 'Prisma', 'MySQL'],
-    highlights: [
-      'Live daily gold-rate & carat-based pricing engine',
-      'Secure pawning ticket issuance & interest reminders',
-      'High-security tag & barcode inventory auditing',
-      'Customer SMS/WhatsApp redemption notifications',
     ],
   },
 ];

@@ -228,16 +228,6 @@ export const GALLERY_ITEMS = [
     tags: ["Web", "Retail", "Cloud"],
   },
   {
-    id: 7,
-    title: "Touchscreen Express POS Terminal",
-    category: "POS System",
-    categories: ["POS Systems"],
-    image: "/images/gallery/img-07.png",
-    description:
-      "Ergonomic touch-friendly billing interface optimized for rapid cashier throughput and thermal receipt printing.",
-    tags: ["POS", "Retail", "Hardware Ready"],
-  },
-  {
     id: 8,
     title: "Enterprise React Native App",
     category: "Mobile App",

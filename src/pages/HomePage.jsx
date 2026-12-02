@@ -139,23 +139,58 @@ export function HomePage() {
           className="relative py-20 bg-brand-bg overflow-hidden transition-colors duration-300"
         >
           <div className="absolute top-1/2 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
-            {featuredLiveProjects.map((project) => (
-              <motion.div
-                key={project.id}
-                variants={fadeUpVariant}
-                className="rounded-3xl bg-white/95 dark:bg-brand-surface border border-slate-200 dark:border-cyan-500/30 shadow-xl dark:shadow-[0_0_40px_rgba(0,242,254,0.08)] overflow-hidden"
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <motion.div
+              variants={fadeUpVariant}
+              className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+            >
+              <div className="max-w-2xl">
+                <Badge variant="cyan" pulse={true} className="mb-3">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Live Interactive Demos</span>
+                </Badge>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-text font-display tracking-tight">
+                  Test-Drive Our{' '}
+                  <span className="bg-gradient-to-r from-brand-cyan via-sky-500 to-blue-600 dark:from-brand-cyan dark:to-blue-400 bg-clip-text text-transparent">
+                    Production Systems
+                  </span>
+                </h2>
+                <p className="mt-3 text-sm sm:text-base text-brand-textSecondary">
+                  Launch any of our 4 deployed enterprise & POS environments directly inside an interactive preview or open them in a new tab.
+                </p>
+              </div>
+
+              <Button
+                href="/portfolio"
+                onClick={(e) => navigateTo('/portfolio', e)}
+                variant="outline"
+                size="md"
+                iconRight={<ArrowRight className="w-4 h-4" />}
+                className="self-start md:self-auto"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-                  {/* Left: Interactive Preview Thumbnail */}
-                  <div
-                    onClick={() => setPreviewProject(project)}
-                    className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] bg-slate-950 overflow-hidden cursor-pointer group"
-                  >
+                All Projects
+              </Button>
+            </motion.div>
+
+            {/* 2x2 Responsive Desktop Grid for Featured Live Demos */}
+            <motion.div
+              variants={staggerContainer(0.08)}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+            >
+              {featuredLiveProjects.map((project) => (
+                <motion.div
+                  key={project.id}
+                  variants={fadeUpVariant}
+                  onClick={() => setPreviewProject(project)}
+                  className="group rounded-3xl bg-white/95 dark:bg-brand-surface border border-slate-200 dark:border-cyan-500/30 shadow-xl dark:shadow-[0_0_35px_rgba(0,242,254,0.08)] hover:border-cyan-500/60 overflow-hidden cursor-pointer flex flex-col justify-between transition-all duration-300"
+                >
+                  {/* Top: Interactive Preview Thumbnail */}
+                  <div className="relative aspect-[16/10] bg-slate-950 overflow-hidden">
                     <img
                       src={project.thumbnail}
                       alt={project.title}
                       className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
                       onError={(e) => {
                         if (
                           project.fallbackThumbnail &&
@@ -165,9 +200,12 @@ export function HomePage() {
                         }
                       }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
 
-                    <div className="absolute top-4 left-4 flex items-center gap-2">
+                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                      <Badge variant="blue" className="text-[11px]">
+                        {project.badge || project.category}
+                      </Badge>
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-[0_0_14px_rgba(16,185,129,0.45)] backdrop-blur-md">
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                         LIVE DEMO
@@ -183,84 +221,72 @@ export function HomePage() {
                     </div>
                   </div>
 
-                  {/* Right: Project Details & Actions */}
-                  <div className="lg:col-span-6 p-6 sm:p-10 space-y-6">
+                  {/* Bottom: Project Details & Actions */}
+                  <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
                     <div className="space-y-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="cyan" pulse={true}>
-                          <Sparkles className="w-3.5 h-3.5" />
-                          <span>Live Interactive Demo</span>
-                        </Badge>
-                        <Badge variant="blue">{project.badge || project.category}</Badge>
-                      </div>
-
-                      <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-text font-display">
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-brand-text font-display group-hover:text-cyan-600 dark:group-hover:text-brand-cyan transition-colors">
                         {project.title}
-                      </h2>
+                      </h3>
 
-                      <p className="text-sm text-brand-textSecondary leading-relaxed">
+                      <p className="text-xs sm:text-sm text-brand-textSecondary leading-relaxed">
                         {project.description}
                       </p>
+
+                      {/* Highlights */}
+                      <ul className="space-y-1.5 pt-1 text-xs sm:text-sm text-brand-textSecondary">
+                        {project.highlights.slice(0, 4).map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-cyan-600 dark:text-brand-cyan shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    {/* Highlights */}
-                    <ul className="space-y-2 text-xs sm:text-sm text-brand-textSecondary">
-                      {project.highlights.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-cyan-600 dark:text-brand-cyan shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="space-y-4 pt-3 border-t border-slate-200 dark:border-brand-border">
+                      {/* Tech Stack Pills */}
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-cyan-50 dark:bg-slate-900 text-cyan-800 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-500/30"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
 
-                    {/* Tech Stack Pills */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-cyan-50 dark:bg-slate-900 text-cyan-800 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-500/30"
+                      {/* Action Buttons */}
+                      <div
+                        className="flex flex-wrap items-center gap-3"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Button
+                          type="button"
+                          variant="glow"
+                          size="sm"
+                          onClick={() => setPreviewProject(project)}
+                          icon={<Play className="w-3.5 h-3.5 fill-current" />}
                         >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                          Launch Live Preview →
+                        </Button>
 
-                    {/* Action Buttons */}
-                    <div className="pt-2 flex flex-wrap items-center gap-3">
-                      <Button
-                        type="button"
-                        variant="glow"
-                        size="md"
-                        onClick={() => setPreviewProject(project)}
-                        icon={<Play className="w-4 h-4 fill-current" />}
-                      >
-                        Launch Live Preview →
-                      </Button>
-
-                      <Button
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="outline"
-                        size="md"
-                        iconRight={<ExternalLink className="w-4 h-4" />}
-                      >
-                        Open in New Tab
-                      </Button>
-
-                      <a
-                        href="/portfolio"
-                        onClick={(e) => navigateTo('/portfolio', e)}
-                        className="text-xs sm:text-sm font-semibold text-cyan-700 dark:text-brand-cyan hover:underline inline-flex items-center gap-1 ml-auto cursor-pointer"
-                      >
-                        <span>All Projects</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </a>
+                        <Button
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="outline"
+                          size="sm"
+                          iconRight={<ExternalLink className="w-3.5 h-3.5" />}
+                        >
+                          Open in New Tab
+                        </Button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
         </motion.section>
       )}

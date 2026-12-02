@@ -26,6 +26,14 @@
       "destination": "https://nebula-smart-pos-demo.vercel.app/demo/smart-pos/:path*"
     },
     {
+      "source": "/demo/jewellery-pos",
+      "destination": "https://nebula-jewellery-demo.vercel.app/demo/jewellery-pos"
+    },
+    {
+      "source": "/demo/jewellery-pos/:path*",
+      "destination": "https://nebula-jewellery-demo.vercel.app/demo/jewellery-pos/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
