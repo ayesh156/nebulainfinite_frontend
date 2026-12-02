@@ -31,7 +31,7 @@ const previewIcons = {
  * Home Page (`/`) featuring:
  * - Hero section with value proposition, terminal card, and quick trust stats
  * - Featured Services Preview (top 3 core capabilities + link to `/services`)
- * - Featured Live Demo Highlight (Apex Apparel ERP & POS Suite with 80%-width Live Preview modal)
+ * - Featured Live Interactive Demos Showcase (all featured live demos with 80%-width Live Preview modal)
  * - High-converting bottom CTA banner
  *
  * @returns {JSX.Element}

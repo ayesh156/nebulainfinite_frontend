@@ -134,6 +134,35 @@ export const PROJECTS = [
     ],
   },
 
+  /**
+   * 3. Nova Tech & Mobile — Retail & Wholesale Smart POS Suite — Live Interactive Demo
+   */
+  {
+    id: 'retail-wholesale-smart-pos',
+    title: 'Retail & Wholesale Smart POS Suite',
+    category: 'POS Systems',
+    categories: ['POS Systems', 'ERP Solutions'],
+    badge: 'Retail & Wholesale POS',
+    status: 'live',
+    featured: true,
+    hasLiveDemo: true,
+    demoUrl: 'https://nebula-smart-pos-demo.vercel.app/demo/smart-pos',
+    thumbnail: '/images/projects/smart-pos.jpg',
+    fallbackThumbnail: '/images/projects/smart-pos.jpg',
+    tags: ['#POS', '#BarcodeEAN13', '#Wholesale', '#Inventory'],
+    shortDescription:
+      'High-speed retail & wholesale POS built for electronics, mobile, and hardware shops featuring EAN-13 barcode generation & label printing, product variants, cash drawer shift reconciliation, Sinhala/English 80mm thermal receipts, granular cashier RBAC, and PDF/Excel profit reports.',
+    description:
+      'High-speed retail & wholesale POS built for electronics, mobile, and hardware shops featuring EAN-13 barcode generation & label printing, product variants, cash drawer shift reconciliation, Sinhala/English 80mm thermal receipts, granular cashier RBAC, and PDF/Excel profit reports.',
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Prisma', 'MySQL'],
+    highlights: [
+      'Quick Retail & Wholesale Billing with Barcode Scanning & Keyboard Shortcuts',
+      'Product Variants, Auto EAN-13 Barcode Generator & Bulk Label Printing',
+      'Cash Drawer Shift Reconciliation & Invoice Voiding with Auto Stock Restore',
+      'Granular Cashier Permissions, Profit Analytics & PDF/Excel Exports',
+    ],
+  },
+
   {
     id: 'nebula-dine-pos',
     title: 'Nebula DinePOS & Kitchen Display',

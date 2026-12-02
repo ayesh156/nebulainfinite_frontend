@@ -258,16 +258,6 @@ export const GALLERY_ITEMS = [
     tags: ["POS", "Cloud", "Multi-Branch"],
   },
   {
-    id: 10,
-    title: "High-Speed Cashier POS System",
-    category: "POS System",
-    categories: ["POS Systems"],
-    image: "/images/gallery/img-10.png",
-    description:
-      "Sub-second barcode scan processing, multi-currency tender options, and split-payment cashier software.",
-    tags: ["POS", "Billing", "High-Speed"],
-  },
-  {
     id: 11,
     title: "Corporate Architecture & Digital Operations",
     category: "ERP System",

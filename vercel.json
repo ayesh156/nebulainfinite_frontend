@@ -18,6 +18,14 @@
       "destination": "https://nebula-restaurant-demo.vercel.app/demo/restaurant-pos/:path*"
     },
     {
+      "source": "/demo/smart-pos",
+      "destination": "https://nebula-smart-pos-demo.vercel.app/demo/smart-pos"
+    },
+    {
+      "source": "/demo/smart-pos/:path*",
+      "destination": "https://nebula-smart-pos-demo.vercel.app/demo/smart-pos/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
