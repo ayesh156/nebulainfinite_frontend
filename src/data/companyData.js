@@ -185,18 +185,9 @@ export const SERVICES = [
 
 /**
  * Portfolio items mapping cleanly to compressed PNG images in /images/gallery.
+ * Static items are pruned as live interactive demos in `src/data/projects.js` replace them.
  */
 export const GALLERY_ITEMS = [
-  {
-    id: 3,
-    title: "Retail E-Commerce Experience",
-    category: "E-Commerce",
-    categories: ["Web & E-Commerce"],
-    image: "/images/gallery/img-03.png",
-    description:
-      "Contemporary online digital storefront with intuitive product navigation, fast search filters, and smooth cart drawer.",
-    tags: ["Web", "E-Commerce", "React"],
-  },
   {
     id: 4,
     title: "Omni-Channel Product Showcase",

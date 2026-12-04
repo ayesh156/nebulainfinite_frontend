@@ -156,7 +156,7 @@ export function HomePage() {
                   </span>
                 </h2>
                 <p className="mt-3 text-sm sm:text-base text-brand-textSecondary">
-                  Launch any of our 4 deployed enterprise & POS environments directly inside an interactive preview or open them in a new tab.
+                  Launch any of our {featuredLiveProjects.length} deployed enterprise, POS &amp; e-commerce environments directly inside an interactive preview or open them in a new tab.
                 </p>
               </div>
 
@@ -172,7 +172,7 @@ export function HomePage() {
               </Button>
             </motion.div>
 
-            {/* 2x2 Responsive Desktop Grid for Featured Live Demos */}
+            {/* Responsive Desktop Grid for Featured Live Demos */}
             <motion.div
               variants={staggerContainer(0.08)}
               className="grid grid-cols-1 lg:grid-cols-2 gap-8"

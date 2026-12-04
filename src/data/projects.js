@@ -192,6 +192,35 @@ export const PROJECTS = [
     ],
   },
 
+  /**
+   * 5. QuotePro — Quotation, Invoicing & Storefront Suite — Live Interactive Demo
+   */
+  {
+    id: 'quotepro-quotation-ecommerce-suite',
+    title: 'QuotePro — Quotation, Invoicing & Storefront Suite',
+    category: 'Web & E-Commerce',
+    categories: ['Web & E-Commerce', 'POS Systems', 'ERP Solutions'],
+    badge: 'Quotation • Invoicing • E-Commerce',
+    status: 'live',
+    featured: true,
+    hasLiveDemo: true,
+    demoUrl: 'https://nebula-quotepro-demo.vercel.app/demo/quote-pro/system/invoices/new',
+    thumbnail: '/images/projects/quotepro-system.jpg',
+    fallbackThumbnail: '/images/projects/quotepro-system.jpg',
+    tags: ['#QuotationSystem', '#Invoicing', '#E-Commerce', '#WhatsAppCommerce'],
+    shortDescription:
+      'Dual-surface business platform pairing a public CCTV & security e-commerce storefront (with WhatsApp commerce cart) with a full Quotation, Invoice, SSCL/VAT tax calculation, A4 PDF export, and client management suite.',
+    description:
+      'Dual-surface business platform pairing a public CCTV & security e-commerce storefront (with WhatsApp commerce cart) with a full Quotation, Invoice, SSCL/VAT tax calculation, A4 PDF export, and client management suite.',
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Prisma', 'MySQL'],
+    highlights: [
+      'Dual-Surface Public E-Commerce Storefront + Isolated Admin & Billing Suite',
+      'Automated SSCL (2.5%) & VAT (18%) Calculations with Sequential QT/INV Numbering',
+      'One-Click Quotation-to-Invoice Conversion, Overdue Tracking & A4 PDF Export',
+      'WhatsApp Commerce Cart, Direct Email/WhatsApp Sharing & Role-Based Settings',
+    ],
+  },
+
   {
     id: 'nebula-dine-pos',
     title: 'Nebula DinePOS & Kitchen Display',
